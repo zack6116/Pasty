@@ -9,7 +9,7 @@ pages_build_output_dir = "."
 # Then add the ID below
 [[kv_namespaces]]
 binding = "SHARES"
-id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+id = "da58e8d85b7c4331b4632aaa30f4e5e9"
 
 # Optional: preview namespace for local dev
 # [[kv_namespaces]]

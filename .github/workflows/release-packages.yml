@@ -1,12 +1,12 @@
 name: Release packages (DMG + EXE)
 
 # Tag releases currently use release-windows.yml for EXE-first shipping.
-# Dispatch this workflow when also publishing a macOS DMG.
+# Dispatch this workflow for native Apple silicon and Intel DMGs.
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version label for artifacts (e.g. 1.2.0). Defaults to tag or Info.plist."
+        description: "Version label for artifacts. Defaults to the tag or each app's version."
         required: false
         type: string
 
@@ -15,17 +15,27 @@ permissions:
 
 jobs:
   macos:
-    name: macOS DMG
-    runs-on: macos-14
+    name: macOS DMG (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Resolve version
         id: ver
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          if [[ -n "${{ inputs.version }}" ]]; then
-            VERSION="${{ inputs.version }}"
+          if [[ -n "$REQUESTED_VERSION" ]]; then
+            VERSION="$REQUESTED_VERSION"
           elif [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
           else
@@ -33,14 +43,24 @@ jobs:
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
-      - name: Build DMG
-        run: ./scripts/build-dmg.sh "${{ steps.ver.outputs.version }}"
+      - name: Test and build native DMG
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          test "$(uname -m)" = "$ARCH"
+          swift run -c release PastyTests
+          ./scripts/build-dmg.sh "$VERSION"
+          test "$(lipo -archs Pasty.app/Contents/MacOS/Pasty)" = "$ARCH"
+          codesign --verify --deep --strict Pasty.app
+          hdiutil verify "dist/Pasty-${VERSION}-macos-${ARCH}.dmg"
 
       - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Pasty-${{ steps.ver.outputs.version }}-macos
-          path: dist/Pasty-*.dmg
+          name: Pasty-${{ steps.ver.outputs.version }}-macos-${{ matrix.arch }}
+          path: dist/Pasty-${{ steps.ver.outputs.version }}-macos-${{ matrix.arch }}.dmg
+          if-no-files-found: error
 
   windows:
     name: Windows exe
@@ -55,13 +75,16 @@ jobs:
       - name: Resolve version
         id: ver
         shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          if [[ -n "${{ inputs.version }}" ]]; then
-            VERSION="${{ inputs.version }}"
+          if [[ -n "$REQUESTED_VERSION" ]]; then
+            VERSION="$REQUESTED_VERSION"
           elif [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
           else
-            VERSION="1.2.0"
+            VERSION="$(awk -F '"' '/^version = / { print $2; exit }' windows/pasty/Cargo.toml)"
+            test -n "$VERSION"
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
@@ -70,9 +93,11 @@ jobs:
 
       - name: Stage exe
         shell: bash
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
         run: |
           mkdir -p dist
-          cp windows/target/release/pasty.exe "dist/Pasty-${{ steps.ver.outputs.version }}-windows-x64.exe"
+          cp windows/target/release/pasty.exe "dist/Pasty-${VERSION}-windows-x64.exe"
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4

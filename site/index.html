@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pasty — macOS 菜单栏剪贴板</title>
-  <meta name="description" content="复制过的文字和图片留在这台 Mac 上。横排卡片，多个可改名的固定点，滚轮选择，Command+Shift+V 选中后再粘贴。">
+  <title>Pasty — 开源剪贴板管理器下载 | macOS（Apple 芯片 / Intel）和 Windows</title>
+  <meta name="description" content="Pasty 把复制过的文字和截图保存在本机，用快捷键打开历史，选中后粘回原窗口。下载 macOS 13+ 的 Apple 芯片或 Intel 版 DMG、Windows x64 版 EXE，也可以从 GitHub 源码运行。">
   <link rel="canonical" href="https://pasty.coderfather.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pasty">
-  <meta property="og:title" content="Pasty — macOS 菜单栏剪贴板">
-  <meta property="og:description" content="复制过的文字和图片留在这台 Mac 上。横排卡片，多个可改名的固定点，滚轮选择，Command+Shift+V 选中后再粘贴。">
+  <meta property="og:title" content="Pasty — Mac 和 Windows 开源剪贴板管理器">
+  <meta property="og:description" content="用快捷键找回复制过的文字和截图。提供 Apple 芯片、Intel Mac 和 Windows x64 下载，以及 GitHub 源码。">
   <meta property="og:url" content="https://pasty.coderfather.com/">
   <meta property="og:image" content="https://pasty.coderfather.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pasty — macOS 菜单栏剪贴板">
-  <meta name="twitter:description" content="复制过的文字和图片留在这台 Mac 上。横排卡片，多个可改名的固定点，滚轮选择，Command+Shift+V 选中后再粘贴。">
+  <meta name="twitter:title" content="Pasty — Mac 和 Windows 开源剪贴板管理器">
+  <meta name="twitter:description" content="用快捷键找回复制过的文字和截图。提供 Apple 芯片、Intel Mac 和 Windows x64 下载，以及 GitHub 源码。">
   <meta name="twitter:image" content="https://pasty.coderfather.com/og.png">
   <script type="application/ld+json">
   {
@@ -26,10 +26,17 @@
     "name": "Pasty",
     "operatingSystem": "Windows 10+, macOS 13+",
     "applicationCategory": "UtilitiesApplication",
-    "description": "本机剪贴板历史：复制过的文字和图片以横排卡片保留，快捷键选中后粘回原窗口，支持多个可改名的固定点。Windows 提供便携 EXE，macOS 提供 zip。",
+    "description": "把复制过的文字和图片保存在本机，用快捷键选中后粘回原窗口。macOS 提供 Apple 芯片和 Intel 两种 DMG，Windows 提供便携 EXE。",
     "url": "https://pasty.coderfather.com/",
     "image": "https://pasty.coderfather.com/og.png",
-    "softwareVersion": "1.3.2",
+    "softwareVersion": "macOS 1.3.0 / Windows 1.3.2",
+    "license": "https://github.com/zack6116/Pasty/blob/main/LICENSE",
+    "sameAs": "https://github.com/zack6116/Pasty",
+    "downloadUrl": [
+      "https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-arm64.dmg",
+      "https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-x86_64.dmg",
+      "https://github.com/zack6116/Pasty/releases/download/v1.3.2/Pasty-1.3.2-windows-x64.exe"
+    ],
     "author": {
       "@type": "Person",
       "name": "Zack",
@@ -48,9 +55,9 @@
       --paper-deep: #e7dccb;
       --card: #fffcf7;
       --ink: #1c1814;
-      --muted: #8a8175;
+      --muted: #6d6154;
       --line: #e0d3c2;
-      --copper: #c4512c;
+      --copper: #ae4322;
       --moss: #1f6b4a;
       --moss-wash: #e4f1e8;
     }
@@ -70,28 +77,43 @@
       align-items: center;
       padding: 28px 0 8px;
     }
-    .brand { font-weight: 700; letter-spacing: -0.03em; }
+    .brand { font-size: 22px; font-weight: 750; letter-spacing: -0.03em; }
     .brand span { color: var(--copper); }
-    header nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
+    header nav { display: flex; gap: 18px; }
+    header nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    header nav a:hover { color: var(--copper); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--moss); outline-offset: 4px; }
     h1 {
       font-size: clamp(40px, 6vw, 72px);
-      line-height: 1.02;
+      line-height: 1.15;
       letter-spacing: -0.045em;
       margin: 28px 0 12px;
     }
-    .lede { font-size: 20px; max-width: 38rem; margin: 0 0 28px; }
-    .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .lede { font-size: 19px; max-width: 42rem; margin: 0 0 26px; }
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr) 0.9fr; gap: 12px; }
     .download {
-      display: inline-block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
       background: var(--copper);
       color: white;
       text-decoration: none;
       font-weight: 650;
-      padding: 14px 22px;
-      border-radius: 999px;
+      padding: 14px 18px;
+      border-radius: 15px;
+      border: 1px solid transparent;
     }
-    .ghost { color: var(--ink); text-decoration: none; font-size: 15px; }
-    .meta { color: var(--muted); font-size: 13px; margin: 0 0 36px; }
+    .download small { display: block; font-size: 13px; font-weight: 450; margin-top: 2px; }
+    .download .arrow { font-size: 23px; line-height: 1; font-weight: 400; }
+    .download:hover { background: #90371c; }
+    .windows { background: var(--ink); }
+    .windows:hover { background: #463b32; }
+    .source { color: var(--ink); background: var(--card); border-color: var(--line); }
+    .source small { color: var(--muted); }
+    .source:hover { border-color: var(--copper); background: #fff; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 32px; font-size: 14px; color: var(--muted); }
+    .meta a { font-weight: 600; text-underline-offset: 3px; }
     .shelf {
       background: var(--card);
       border: 1px solid var(--line);
@@ -123,7 +145,7 @@
       padding: 4px 16px 8px;
     }
     .card {
-      flex: 0 0 220px;
+      flex: 1 0 220px;
       min-height: 188px;
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -172,12 +194,23 @@
       padding: 18px;
     }
     .num { color: var(--copper); font-weight: 700; font-size: 13px; }
+    .command { background: var(--ink); color: var(--card); border-radius: 14px; padding: 16px 18px; }
+    .command-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
+    .command button {
+      cursor: pointer;
+      border: 1px solid #81766d;
+      background: transparent;
+      color: inherit;
+      border-radius: 8px;
+      font: inherit;
+      padding: 5px 12px;
+    }
+    .command button:hover { background: #463b32; }
     pre {
-      background: var(--ink);
+      margin: 12px 0 0;
       color: #f4efe6;
-      border-radius: 14px;
-      padding: 16px 18px;
-      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
       font-size: 14px;
     }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
@@ -186,9 +219,31 @@
       color: var(--muted);
       font-size: 14px;
     }
+    @media (max-width: 920px) {
+      .actions { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 800px) {
       .grid { grid-template-columns: 1fr; }
       h1 { font-size: 40px; }
+      .shelf-bar { flex-wrap: wrap; gap: 8px; }
+    }
+    @media (max-width: 500px) {
+      .wrap { width: calc(100% - 32px); }
+      header { padding-top: 16px; }
+      header nav { gap: 12px; }
+      header nav a { font-size: 13px; }
+      h1 { font-size: clamp(32px, 9vw, 40px); text-wrap: balance; }
+      .lede { font-size: 16px; margin-bottom: 20px; }
+      .actions { gap: 10px; }
+      .download { padding: 12px; font-size: 15px; gap: 4px; }
+      .download small { font-size: 12px; }
+      .download .arrow { font-size: 18px; }
+      section { padding-top: 36px; }
+    }
+    @media (max-width: 374px) {
+      .actions { grid-template-columns: 1fr; }
+      header nav { gap: 8px; }
+      header nav a { font-size: 12px; }
     }
   </style>
   <!-- GA4: 替换 GA_MEASUREMENT_ID 并去掉此注释后启用
@@ -201,20 +256,37 @@
     <header>
       <div class="brand">Pas<span>ty</span></div>
       <nav>
-        <a href="https://github.com/zack6116/Pasty">源码</a>
-        <a href="https://github.com/zack6116/Pasty/releases/tag/v1.3.2">Release</a>
+        <a href="https://github.com/zack6116/Pasty">GitHub</a>
+        <a href="https://github.com/zack6116/Pasty/releases">版本记录</a>
         <a href="/s/new">在线剪贴板</a>
       </nav>
     </header>
 
-    <h1>复制过的，横着摆在菜单栏里。</h1>
-    <p class="lede">文字和截图留在本机。打开一排卡片选中后再粘贴，焦点还在原来的窗口。常用的可以放进多个固定点，名称自己改。</p>
+    <h1>复制过的，随时贴回来。</h1>
+    <p class="lede">Pasty 把复制过的文字和截图留在本机。按快捷键打开一排卡片，选中一条，粘回刚才的窗口。常用的内容可以分组固定。</p>
     <div class="actions">
-      <a class="download" href="https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-arm64.dmg">下载 macOS DMG · v1.3.0</a>
-      <a class="download" href="https://github.com/zack6116/Pasty/releases/download/v1.3.2/Pasty-1.3.2-windows-x64.exe">下载 Windows EXE · v1.3.2</a>
-      <a class="ghost" href="#open">下载后怎么打开</a>
+      <a class="download" aria-label="下载 Mac · Apple 芯片 ARM64 版 DMG 1.3.0" href="https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-arm64.dmg">
+        <span>Mac · Apple 芯片<small>ARM64 · DMG · 1.3.0</small></span>
+        <span class="arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="download" aria-label="下载 Mac · Intel x86_64 版 DMG 1.3.0" href="https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-x86_64.dmg">
+        <span>Mac · Intel<small>x86_64 · DMG · 1.3.0</small></span>
+        <span class="arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="download windows" aria-label="下载 Windows x64 版 EXE 1.3.2" href="https://github.com/zack6116/Pasty/releases/download/v1.3.2/Pasty-1.3.2-windows-x64.exe">
+        <span>Windows<small>x64 · EXE · 1.3.2</small></span>
+        <span class="arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="download source" href="https://github.com/zack6116/Pasty">
+        <span>GitHub 源码<small>MIT 开源许可</small></span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
-    <p class="meta">macOS：打开 DMG，把 <code>Pasty.app</code> 拖进「应用程序」（Apple 芯片；未公证，打开前去掉隔离标记）。Windows：下载 EXE 双击即可用（Ctrl+Shift+V）。</p>
+    <div class="meta">
+      <span>macOS 13 及以上 · 在苹果菜单的「关于本机」里查看芯片型号。M 系列请下载 Apple 芯片版。</span>
+      <a href="#open">安装指南</a>
+      <a href="#source">从源码运行</a>
+    </div>
 
     <div class="shelf" aria-label="横排卡片示意">
       <div class="shelf-bar">
@@ -244,15 +316,15 @@
     </div>
 
     <section id="open">
-      <h2>第一次打开</h2>
-      <p>从 DMG 把 <code>Pasty.app</code> 拖进「应用程序」。这个包没有 Apple 公证，macOS 会拦住，先执行：</p>
-      <pre><code>xattr -dr com.apple.quarantine /Applications/Pasty.app
-open /Applications/Pasty.app</code></pre>
+      <h2>安装与第一次使用</h2>
+      <p><strong>Mac</strong>　打开对应芯片的 DMG，把 <code>Pasty.app</code> 拖进「应用程序」，然后从那里打开。</p>
+      <p>两个 Mac 版本均采用本地签名，尚未经过 Apple 公证。如果系统提示无法验证开发者，请先确认安装包来自 Pasty 的 GitHub 发布页，再到「系统设置 → 隐私与安全性」中为 Pasty 选择「仍要打开」。<a href="https://support.apple.com/zh-cn/102445">查看 Apple 说明</a></p>
+      <p><strong>Windows 10 及以上</strong>　双击 EXE，托盘出现 Pasty 图标后按 Ctrl+Shift+V 选择历史，再按 Ctrl+V 粘贴。</p>
       <div class="grid">
         <article class="step">
           <div class="num">01</div>
-          <h3>菜单栏出现剪贴板图标</h3>
-          <p>这就是装好了。复制一段文字。</p>
+          <h3>在 Mac 上复制一段文字</h3>
+          <p>菜单栏出现剪贴板图标后，Pasty 就开始记录了。</p>
         </article>
         <article class="step">
           <div class="num">02</div>
@@ -265,6 +337,22 @@ open /Applications/Pasty.app</code></pre>
           <p>选中的内容写回系统剪贴板，贴回原来的窗口。</p>
         </article>
       </div>
+    </section>
+
+    <section id="source">
+      <h2>从 GitHub 源码运行</h2>
+      <p>在 Mac 上准备好 Git 和 Swift 5.9 或更高版本，打开终端，运行下面的命令。它会新建 <code>Pasty</code> 目录，按本机架构编译并打开 <code>Pasty.app</code>。</p>
+      <div class="command">
+        <div class="command-bar">
+          <span>macOS · 终端</span>
+          <button id="copy" type="button" aria-live="polite" hidden>复制命令</button>
+        </div>
+        <pre><code id="build">git clone --depth 1 https://github.com/zack6116/Pasty.git &amp;&amp;
+cd Pasty &amp;&amp;
+./scripts/build-app.sh &amp;&amp;
+open ./Pasty.app</code></pre>
+      </div>
+      <p><a href="https://github.com/zack6116/Pasty">浏览 GitHub 仓库</a> · <a href="https://github.com/zack6116/Pasty/archive/refs/heads/main.zip">下载源码 ZIP</a></p>
     </section>
 
     <section>
@@ -306,8 +394,25 @@ open /Applications/Pasty.app</code></pre>
 
     <footer>
       <p>Pasty macOS 1.3.0 · Windows 1.3.2 · <a href="https://github.com/zack6116/Pasty">GitHub</a> · <a href="https://x.com/zack6116">X</a> · <a href="/s/new">在线剪贴板</a></p>
-      <p>Windows 下载 EXE 即可用，右键分享后可在任何设备上打开链接查看或编辑。Intel Mac 没有现成的包，请在那台电脑上从源码构建。问题请发 GitHub Issues，不要贴剪贴板原文。</p>
+      <p>遇到问题可以到 <a href="https://github.com/zack6116/Pasty/issues">GitHub Issues</a> 反馈，请隐去剪贴板原文。</p>
     </footer>
   </div>
+  <script>
+    const copy = document.getElementById('copy');
+    const command = document.getElementById('build');
+    if (navigator.clipboard?.writeText) {
+      copy.hidden = false;
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(command.textContent);
+          copy.textContent = '已复制';
+        } catch {
+          window.getSelection().selectAllChildren(command);
+          copy.textContent = '已选中，请手动复制';
+        }
+        setTimeout(() => { copy.textContent = '复制命令'; }, 2500);
+      });
+    }
+  </script>
 </body>
 </html>

@@ -1,16 +1,17 @@
 # Pasty
 
-> 本机剪贴板历史。复制过的文字和图片以横排卡片保留，快捷键打开、选中后粘回原窗口。常用条目可以放进多个可改名的固定点。Windows 提供便携 EXE；macOS 提供 zip。剪贴板只存在本机；启动时上报安装设备，用于统计安装次数。
+> Pasty 把复制过的文字和图片保存在本机，按快捷键打开横排卡片，选中后粘回原窗口。常用条目可以分组固定。macOS 提供 Apple 芯片和 Intel 两种 DMG，Windows 提供便携 EXE。
 
 ## 基本信息
 
 - 站点：https://pasty.coderfather.com/
 - 开发者：Zack（独立开发者）
-- 当前版本：1.3.0
-- 系统要求：Windows 10+（便携 EXE）；macOS 13+ Apple 芯片（zip）
-- 许可：开源（https://github.com/zack6116/Pasty）
-- Windows 下载：https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-windows-x64.exe
-- macOS 下载：https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-arm64.dmg
+- macOS 13 及以上支持 Apple 芯片和 Intel，当前为 1.3.0 版。Windows 10 及以上支持 x64，当前为 1.3.2 版。
+- [GitHub 源码（MIT 许可）](https://github.com/zack6116/Pasty)
+- [Mac 从源码运行](https://pasty.coderfather.com/#source)
+- [Mac Apple 芯片 ARM64 版](https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-arm64.dmg)
+- [Mac Intel x86_64 版](https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-x86_64.dmg)
+- [Windows x64 版](https://github.com/zack6116/Pasty/releases/download/v1.3.2/Pasty-1.3.2-windows-x64.exe)
 
 ## 核心功能
 
@@ -18,20 +19,17 @@
 - Command+Shift+V 呼出卡片，选中后回车 + Command+V 粘贴，焦点保持原窗口
 - 鼠标滚轮向上相当于左方向键，向下相当于右方向键
 - 多个固定点，名称可以改。Command+P 固定，Command+2、Command+3 打开对应固定点
-- 剪贴板历史仅存本机（Application Support），不上传剪贴板内容
+- Mac 剪贴板历史保存在本机的 Application Support 目录中
 - 启动时向 https://ops.coderfather.com/v1/report 上报安装编号、应用版本、macOS 版本、机型、架构和语言
 
 ## 安装提示
 
-应用未做 Apple 公证，首次打开需去掉隔离标记：
-
-    xattr -dr com.apple.quarantine /Applications/Pasty.app
-    open /Applications/Pasty.app
+在苹果菜单的「关于本机」里查看芯片型号。Apple M 系列选择 ARM64，Intel 处理器选择 x86_64。打开 DMG 后将 Pasty.app 拖进「应用程序」，从那里启动。两种 DMG 均未经过 Apple 公证。如果 macOS 提示无法验证开发者，请先确认来源，再按照 [Apple 说明](https://support.apple.com/zh-cn/102445) 操作。
 
 ## 常见问题
 
-**Pasty 联网吗？** 剪贴板不上传。每次启动会向运营看板上报安装设备信息，同一个安装编号只计一次。
+**Pasty 联网吗？** Mac 客户端启动时上报安装设备信息，同一个安装编号只计一次。Windows 用户主动分享的文字会上传到在线剪贴板。
 
-**Intel Mac 能用吗？** 没有预编译包，需从源码构建。
+**Intel Mac 能用吗？** 可以，下载 Intel x86_64 版 DMG，需 macOS 13 或更高版本。
 
 **历史条数上限？** 100 条。放进固定点的条目不计入上限。

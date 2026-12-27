@@ -28,24 +28,22 @@ Pasty 在后台看系统剪贴板。有新的文字或图片，就记到本机�
 
 ### Windows（便携 EXE）
 
-1. 打开 [pasty.coderfather.com](https://pasty.coderfather.com)，或直接下载 [Pasty-1.3.0-windows-x64.exe](https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-windows-x64.exe)。
+1. 打开 [pasty.coderfather.com](https://pasty.coderfather.com)，或直接下载 [Pasty-1.3.2-windows-x64.exe](https://github.com/zack6116/Pasty/releases/download/v1.3.2/Pasty-1.3.2-windows-x64.exe)。
 2. 双击运行。成功标志：系统托盘出现 Pasty 图标。
 3. 复制一段文字，按 **Ctrl+Shift+V**，卡片里能看到刚才的内容。选中后按 **Ctrl+V** 贴回原来的窗口。
 
 ### macOS
 
-需要 macOS 13 或更高版本，以及 Apple 芯片。下载包不包含 Intel 版；Intel Mac 请在本机从源码构建。
+需要 macOS 13 或更高版本。在苹果菜单的「关于本机」里查看芯片或处理器，按下表下载。
 
-1. 下载 [Pasty-1.3.0-macos-arm64.dmg](https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-arm64.dmg)，打开。
-2. 把 `Pasty.app` 拖进「应用程序」文件夹。
-3. 这个包没有 Apple 公证。下载后 macOS 会拦住，先去掉隔离标记再打开：
+| 你的 Mac | 下载 Pasty 1.3.0 |
+| --- | --- |
+| Apple 芯片（M 系列） | [ARM64 版 DMG](https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-arm64.dmg) |
+| Intel 处理器 | [x86_64 版 DMG](https://github.com/zack6116/Pasty/releases/download/v1.3.0/Pasty-1.3.0-macos-x86_64.dmg) |
 
-```bash
-xattr -dr com.apple.quarantine /Applications/Pasty.app
-open /Applications/Pasty.app
-```
-
-4. 成功标志：菜单栏出现剪贴板图标。复制一段文字，按 **Command+Shift+V**，卡片里能看到刚才的内容。选中它，再按 **Command+V**，它贴回原来的窗口。
+1. 打开 DMG，把 `Pasty.app` 拖进「应用程序」文件夹，从那里启动。
+2. 两个版本均未经过 Apple 公证。如果 macOS 提示无法验证开发者，请先确认安装包来自本仓库的发布页，再到「系统设置 → 隐私与安全性」中为 Pasty 选择「仍要打开」。[查看 Apple 说明](https://support.apple.com/zh-cn/102445)
+3. 菜单栏出现剪贴板图标后，复制一段文字，按 **Command+Shift+V** 选中刚才的内容，回车后按 **Command+V** 贴回原来的窗口。
 
 打开之后：
 
@@ -79,7 +77,7 @@ Pasty 运行时会占用 Command+Shift+V。其他应用里的「粘贴并匹配�
 ## 使用边界
 
 - Windows：下载 EXE 即可用，无需安装。历史在 `%LOCALAPPDATA%\Pasty\`。
-- macOS：需要 13 及以上。GitHub Release 里的 Mac 包只含 Apple 芯片；ad-hoc 签名、未公证，下载后要先去掉隔离标记。
+- macOS 13 及以上可用。Apple 芯片和 Intel 两版都采用 ad-hoc 签名。
 - 未固定的历史最多 100 条，更早的会被删掉。放进固定点的卡片会留下来，直到移出或删除。固定点最多 12 个，名称最长 16 个字。历史不跨设备同步。
 - 安装统计需要能访问 `ops.coderfather.com`。连不上时剪贴板功能照常使用，这次上报会丢掉。
 - 密码管理器如果没有把剪贴板标成隐藏，那段内容仍可能被记下。
@@ -88,11 +86,13 @@ Pasty 运行时会占用 Command+Shift+V。其他应用里的「粘贴并匹配�
 
 ## 从源码构建
 
-需要 Swift 命令行工具。
+在 Mac 上准备好 Git 和 Swift 5.9 或更高版本。首次运行可以直接复制以下命令，已有源码时在仓库根目录执行最后两行。
 
 ```bash
-./scripts/build-app.sh
-open Pasty.app
+git clone --depth 1 https://github.com/zack6116/Pasty.git &&
+cd Pasty &&
+./scripts/build-app.sh &&
+open ./Pasty.app
 ```
 
 脚本会编译 release 版本，打成 `Pasty.app`，并用 ad-hoc 签名。`Pasty.app` 不会提交到仓库。在本机刚构建的应用没有下载隔离标记，一般可以直接打开。
